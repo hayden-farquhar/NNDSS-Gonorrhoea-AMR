@@ -1,0 +1,54 @@
+Panel Dataset Summary
+=====================
+Generated: 2026-02-17 21:49:48 
+
+Dimensions: 120 rows x 23 columns
+Years: 2010 - 2024 
+Jurisdictions: ACT, NSW, NT, QLD, SA, TAS, VIC, WA 
+
+Variables:
+year
+jurisdiction
+isolates_tested
+ceftriaxone_ds_pct
+ceftriaxone_ds_n
+mic_threshold
+azithromycin_r_pct
+azithromycin_r_n
+ciprofloxacin_r_pct
+ciprofloxacin_r_n
+nndss_notifications
+erp
+notification_rate
+testing_proportion
+national_ceftriaxone_ds_pct
+national_azithromycin_r_pct
+national_ciprofloxacin_r_pct
+expected_ceftriaxone_ds
+expected_azithromycin_r
+sir_ceftriaxone
+sir_azithromycin
+time_index
+jurisdiction_id 
+
+National totals by year:
+   year total_isolates total_notifications mean_rate
+1  2010           3997               11502     108.6
+2  2011           4230               12182     113.4
+3  2012           4784               13539     119.9
+4  2013           4897               14933     145.1
+5  2014           4804               15728     134.7
+6  2015           5411               19092     145.6
+7  2016           6378               21312     161.1
+8  2017           7835               25578     180.5
+9  2018           9006               28833     183.1
+10 2019           9668               31580     201.1
+11 2020           7222               21330     147.4
+12 2021           6254               18849     132.1
+13 2022           8199               26645     163.2
+14 2023          10105               33088     190.0
+15 2024          10702               35465     202.1
+
+Ceftriaxone DS MIC threshold note:
+  2010-2021: MIC >= 0.06 mg/L
+  2022-2024: MIC >= 0.125 mg/L (WHO criterion)

@@ -1,0 +1,9 @@
+year,jurisdiction,n_xdr,sequence_type,penA_allele,notes
+2018,QLD,2,unknown,unknown,Ceftriaxone MIC 0.50 mg/L
+2022,NSW,2,ST-16406,penA 60.001,First XDR under WHO criteria
+2022,VIC,2,ST-16406,penA 60.001,
+2022,QLD,1,ST-16406,penA 60.001,
+2023,NSW,0,NA,NA,No XDR reported in 2023
+2024,NSW,4,ST-16406,penA 60.001,Travel-associated; Asia-Pacific links
+2024,VIC,3,ST-16406,penA 60.001,
+2024,QLD,2,ST-16406,penA 60.001,

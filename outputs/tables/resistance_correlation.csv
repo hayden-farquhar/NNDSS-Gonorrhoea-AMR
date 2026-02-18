@@ -1,0 +1,5 @@
+comparison,level,rho,p_value,n
+Ceftriaxone DS vs Azithromycin R,Jurisdiction means,0.7380952380952382,0.04583333333333333,8
+Ceftriaxone DS vs Ciprofloxacin R,Jurisdiction means,0.904761904761905,0.004563492063492064,8
+Azithromycin R vs Ciprofloxacin R,Jurisdiction means,0.904761904761905,0.004563492063492064,8
+Ceftriaxone DS vs Azithromycin R (panel),All observations,0.024955137642346917,0.7867366715189233,120
