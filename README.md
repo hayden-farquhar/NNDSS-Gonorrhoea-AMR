@@ -2,7 +2,7 @@
 
 Replication materials for:
 
-> Farquhar H. Bayesian spatio-temporal modelling of ceftriaxone-resistant gonorrhoea across Australian jurisdictions, 2010-2024. [Manuscript in preparation].
+> Farquhar H. Bayesian spatio-temporal modelling of ceftriaxone-resistant gonorrhoea across Australian jurisdictions, 2010-2024. *Preprint (SSRN)*. https://doi.org/10.2139/ssrn.6397618. Manuscript under consideration at a peer-reviewed journal.
 
 ## Overview
 
@@ -129,8 +129,9 @@ If you use these materials, please cite:
 
 ```
 Farquhar H. Bayesian spatio-temporal modelling of ceftriaxone-resistant
-gonorrhoea across Australian jurisdictions, 2010-2024. [Manuscript in
-preparation]. https://github.com/hayden-farquhar/NNDSS-Gonorrhoea-AMR
+gonorrhoea across Australian jurisdictions, 2010-2024. Preprint (SSRN).
+https://doi.org/10.2139/ssrn.6397618
+Manuscript under consideration at a peer-reviewed journal.
 ```
 
 ## Contact
