@@ -1,58 +1,106 @@
-# Bayesian Spatio-Temporal Modelling of Ceftriaxone-Resistant Gonorrhoea Across Australian Jurisdictions, 2010-2024
+# Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years of surveillance
 
 Replication materials for:
 
-> Farquhar H. Bayesian spatio-temporal modelling of ceftriaxone-resistant gonorrhoea across Australian jurisdictions, 2010-2024. *Preprint (SSRN)*. https://doi.org/10.2139/ssrn.6397618. Manuscript under consideration at a peer-reviewed journal.
+> Farquhar H. Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years of surveillance. *Preprint*. Zenodo: https://doi.org/10.5281/zenodo.19553047. SSRN: https://doi.org/10.2139/ssrn.6397618.
 
 ## Overview
 
-This repository contains the data, analysis scripts, and outputs for the first Bayesian spatio-temporal analysis of ceftriaxone decreased susceptibility (DS) in *Neisseria gonorrhoeae* across Australia's 8 states and territories. The study integrates 15 years of Australian Gonococcal Surveillance Programme (AGSP) antimicrobial susceptibility data (103,492 isolates) with national notification data using Besag-York-Mollie (BYM2) models fitted via integrated nested Laplace approximation (R-INLA).
+This repository contains the data, analysis scripts, and outputs for a hierarchical Bayesian analysis of ceftriaxone decreased susceptibility (DS) in *Neisseria gonorrhoeae* across Australia's 8 states and territories. The study integrates 15 years of Australian Gonococcal Surveillance Programme (AGSP) antimicrobial susceptibility data (2010–2024; 103,492 isolates) with national notification data, ABS population denominators, and Pharmaceutical Benefits Scheme (PBS) prescribing data. Analyses are implemented in R using R-INLA (integrated nested Laplace approximation) and span: Besag–York–Mollié spatio-temporal modelling, hierarchical binomial logit forecasting with random-walk temporal trend, leave-one-year-out validation, decision-analytic anchoring against cost-effectiveness thresholds, joint multivariate spatial modelling for cross-drug correlation, Bayesian changepoint detection, surveillance-intensity sensitivity, counterfactual prescribing scenarios, and international benchmarking.
 
-Key findings:
-- Victoria (RR 1.93, 95% CrI 1.41-2.75) and New South Wales (RR 1.49, 95% CrI 1.09-2.12) carry persistently elevated ceftriaxone DS risk
-- Spatial effects account for 75% of total variance; temporal effects 9%
-- Syphilis notification rate is the strongest geographic predictor of DS risk
-- Community antibiotic prescribing (PBS J01) is not associated with DS risk
-- Current DS prevalence (0.51% nationally, 2024) remains below the 5% WHO threshold
+## Headline findings
 
-## Repository Structure
+- **Hierarchical Bayesian forecasts (current MIC ≥0.125 mg/L definition):** Victoria's posterior 2029 probability of exceeding the WHO 5% threshold is **0.046**; New South Wales 0.029; all other jurisdictions <0.015.
+- **Decision-analytic threshold convergence:** Under standard PBAC AUD 50,000/QALY assumptions, the prevalence at which adding routine gonococcal culture to NAAT in MSM screening becomes cost-effective is **P\*(DS) = 4.67%** — essentially identical to the WHO 5% policy threshold for treatment guideline revision.
+- **Population-scaled headcount:** Victoria is projected to see 123 (95% CrI 7–555) ceftriaxone-DS notifications per year by 2029, and 473 (89–1,551) cumulatively over 2025–2029; NSW 107 (6–463) and 407 (77–1,327).
+- **Spatial structure:** Victoria (BYM2 spatial RR 1.93, 95% CrI 1.41–2.75) and NSW (RR 1.49, 1.09–2.12) are credibly elevated; surveillance-intensity adjustment attenuates Victoria's RR by 18% (to 1.58, 1.12–2.30) but it remains credibly above the national average.
+- **Cross-drug spatial correlation** between ceftriaxone DS and azithromycin resistance is ρ = 0.84 (95% CrI 0.67–0.94) — Victoria and NSW are jointly elevated for both drugs.
+- **Temporal structural break:** Bayesian changepoint analysis identifies 2013 as the structural break for ceftriaxone DS in 6 of 8 jurisdictions (NSW ΔAIC = –123, Victoria –58); the 2022 MIC redefinition operates as a level shift rather than a slope change.
+- **Australia's 2013 historical peak**, rescaled to the current MIC ≥0.125 mg/L definition via the redefinition coefficient, was approximately 5.8% nationally and 7.8% in Victoria and NSW — already above the WHO 5% threshold in equivalent biological terms.
+- **Forecast validation:** Leave-one-year-out cross-validation (2015–2024) achieves mean CRPS 0.474, MAE 0.62 percentage points, bias +0.12 pp; 95% credible interval empirical coverage of 65% (mild interval under-dispersion documented).
+- **Mechanism:** Community antibacterial prescribing (PBS J01) shows no credible association with ceftriaxone DS at any lag; counterfactual scenarios indicate small effects.
+- **International context:** Australian national 2024 DS prevalence (0.51%) sits between Western sentinel programmes (England 0.066%, USA <0.1%) and high-burden Asia-Pacific countries (Cambodia 15.3%, Vietnam 26.9%).
+
+## Repository structure
 
 ```
 ├── data/
 │   ├── raw/                    # Source data (immutable)
-│   │   ├── agsp/               # AGSP resistance data by jurisdiction
+│   │   ├── agsp/               # AGSP resistance data by jurisdiction-year
 │   │   ├── nndss/              # Gonorrhoea notification counts
-│   │   ├── abs/                # ABS Estimated Resident Population
+│   │   ├── abs/                # ABS Estimated Resident Population, SEIFA, etc.
 │   │   ├── syphilis/           # Syphilis notification rates (Kirby Institute)
 │   │   └── pbs/                # [See note below on PBS data]
 │   ├── processed/              # Derived panel datasets
 │   └── spatial/                # Shapefiles, adjacency matrices
-├── scripts/                    # R analysis scripts (numbered sequentially)
+├── scripts/                    # R analysis scripts
 ├── outputs/
 │   ├── tables/                 # Model results, sensitivity analyses (CSV)
-│   └── figures/                # All analytical figures (PNG)
+│   └── figures/                # All analytical figures (PNG / PDF)
 └── README.md
 ```
 
 ## Scripts
 
-Scripts are numbered in execution order. All assume the working directory is the repository root.
+Scripts are numbered approximately in execution order. All assume the working directory is the repository root.
+
+### Data assembly and descriptive epidemiology
 
 | Script | Description |
 |--------|-------------|
 | `01_data_acquisition.R` | Download ABS population data, assemble NNDSS notifications, create adjacency matrix |
+| `01b_international_comparison.R` | Cross-sectional international snapshot (UKHSA GRASP, CDC GISP, WHO EGASP) |
 | `02_agsp_digitisation.R` | Digitise AGSP annual report resistance data by jurisdiction and year |
-| `03_panel_construction.R` | Merge all sources into unified panel dataset (8 jurisdictions x 15 years) |
+| `03_panel_construction.R` | Merge all sources into unified panel (8 jurisdictions × 15 years) |
 | `04_descriptive_epidemiology.R` | Notification rates, resistance trends, Moran's I, descriptive figures |
-| `05_bym_spatiotemporal.R` | BYM2 spatio-temporal models (M1-M6) via R-INLA, model comparison |
-| `06_resistance_forecasting.R` | Logistic growth models, 5-year jurisdiction-level forecasts |
-| `07_prescribing_pressure.R` | PBS J01 prescribing extraction, prescribing-resistance association models |
-| `09_sensitivity_validation.R` | Prior sensitivity, exceedance probabilities, variance decomposition, CPO/PIT, interaction types |
-| `10_additional_validation.R` | Temporal cross-validation, posterior predictive checks, residual Moran's I |
-| `11_improved_cv_and_projections.R` | Leave-one-year-out CV, BYM2 2025-2026 forward projections |
-| `12_geographic_covariates.R` | Geographic covariate assembly and BYM2 covariate models, transport adjacency |
+| `04b_surveillance_density.R` | AGSP/NNDSS sentinel surveillance density by jurisdiction-year |
 
-## Data Sources
+### Spatial and joint modelling
+
+| Script | Description |
+|--------|-------------|
+| `05_bym_spatiotemporal.R` | BYM2 spatio-temporal models (M1–M6) via R-INLA, model comparison |
+| `05b_joint_bym.R` | Joint multivariate BYM2 for ceftriaxone DS × azithromycin R; cross-drug spatial correlation |
+| `05c_mic_threshold_sensitivity.R` | Sensitivity to the 2022 MIC redefinition (pre-2022 only; no post-2022 indicator; primary) |
+| `05d_changepoint.R` | Per-jurisdiction Bayesian changepoint analysis (RW1 first differences + AIC profile scan) |
+| `05e_cross_sti_control.R` | BYM2 reference model adjusted for jurisdiction-level surveillance intensity |
+
+### Forecasting
+
+| Script | Description |
+|--------|-------------|
+| `06_resistance_forecasting.R` | Logistic growth bootstrap forecast (legacy comparator) |
+| `06b_threshold_exceedance.R` | Baseline bootstrap exceedance probabilities (parametric bootstrap, 2000 replicates) |
+| **`06c_hierarchical_forecast.R`** | **Primary forecast:** hierarchical binomial logit (random jurisdiction intercept, RW1 temporal trend, post-2022 fixed effect) |
+| `06c_sensitivity_specs.R` | Forecast model-spec comparison (linear vs RW1 vs subset; WAIC) |
+| `06d_forecast_backtest.R` | Out-of-sample validation (LOYO 2015–2024 + pre-2022 extrapolation backtest) |
+| `06e_population_scaled.R` | Headcount-scaled forecasts (proportion × notification trajectory × population) |
+
+### Prescribing pressure
+
+| Script | Description |
+|--------|-------------|
+| `07_prescribing_pressure.R` | PBS J01 prescribing extraction; prescribing-resistance association at lags 0/1/2 |
+| `07b_counterfactual_prescribing.R` | Counterfactual prescribing scenarios applied as additive logit shift to forecast posterior |
+
+### Decision analysis and visualisation
+
+| Script | Description |
+|--------|-------------|
+| `08b_combined_forest_fig4.R` | Combined forest plot showing original BYM2 RRs and surveillance-adjusted RRs |
+| `08c_figures_to_tiff.R` | Convert main figures from PNG to TIFF |
+| `09_decision_analytic.R` | Cost-effectiveness threshold P\*(DS); NNS; expected ineffective-empirical-ceftriaxone events |
+
+### Auxiliary validation
+
+| Script | Description |
+|--------|-------------|
+| `10_additional_validation.R` | Posterior predictive checks, residual Moran's I, additional diagnostics |
+| `11_improved_cv_and_projections.R` | BYM2 leave-one-year-out CV, model-based 2025–2026 projections |
+| `12_geographic_covariates.R` | Geographic covariate assembly and BYM2 covariate models, transport-weighted adjacency |
+| `13_sensitivity_validation.R` | Prior sensitivity, exceedance probabilities for spatial RRs, variance decomposition, CPO/PIT, interaction types |
+
+## Data sources
 
 All data used in this study are publicly available:
 
@@ -67,57 +115,115 @@ All data used in this study are publicly available:
 | Kirby Institute | Syphilis notification rates by state | [Kirby Institute](https://kirby.unsw.edu.au) |
 | BITRE | Domestic air passenger volumes by airport | [BITRE](https://www.bitre.gov.au) |
 | AIHW | PBS prescribing data (ATC Level 2, J01) | [AIHW](https://www.aihw.gov.au/reports/medicines/pharmaceutical-benefits-scheme-pbs-prescriptions) |
+| UKHSA | GRASP report (international comparison) | [GOV.UK](https://www.gov.uk/government/publications/gonococcal-resistance-to-antimicrobials-surveillance-programme-grasp-report) |
+| CDC | GISP National Profiles (international comparison) | [CDC](https://www.cdc.gov/sti-statistics/gisp-profiles) |
+| WHO EGASP | Multi-country surveillance (international comparison) | Lancet Reg Health WP 2024–2025 |
 
 ### Note on PBS data
 
-The raw AIHW PBS Excel files (`AIHW-HWE-098-PBS-ATC2-prescriptions-monthly-data.xlsx` and `AIHW-HWE-098-PBS-ATC2-prescriptions-historical-data.xlsx`) are approximately 400 MB each and exceed GitHub's file size limits. They are not included in this repository. The extracted and aggregated J01 antibacterial prescribing data used in the analysis are provided in `data/processed/pbs_j01_by_jurisdiction_year.csv`. To replicate the extraction from raw PBS files, download the ATC Level 2 files from the [AIHW PBS page](https://www.aihw.gov.au/reports/medicines/pharmaceutical-benefits-scheme-pbs-prescriptions), place them in `data/raw/pbs/`, and run `scripts/07_prescribing_pressure.R`.
+The raw AIHW PBS Excel files (`AIHW-HWE-098-PBS-ATC2-prescriptions-monthly-data.xlsx` and `AIHW-HWE-098-PBS-ATC2-prescriptions-historical-data.xlsx`) are approximately 400 MB each and exceed GitHub's file size limits. They are not included in this repository. The extracted and aggregated J01 antibacterial prescribing data used in the analysis are provided in `data/processed/pbs_j01_by_jurisdiction_year.csv`. Drug-specific dispensing at ATC Level 5 (ceftriaxone, azithromycin, ciprofloxacin, doxycycline) is not available in this extract; this is identified as priority follow-up work.
 
-## Software Requirements
+## Software requirements
 
-- **R** >= 4.4.0
-- **R-INLA** >= 25.x ([installation instructions](https://www.r-inla.org/download-install))
-- R packages: `tidyverse`, `sf`, `spdep`, `patchwork`, `readxl`, `lubridate`
+- **R** ≥ 4.4.0
+- **R-INLA** (Bayesian inference; primary) — [installation instructions](https://www.r-inla.org/download-install)
+- R packages: `tidyverse`, `sf`, `spdep`, `patchwork`, `readxl`, `lubridate`, `png`, `tiff`
 
 Install R-INLA:
+
 ```r
-install.packages("INLA", repos = c(INLA = "https://inla.r-inla-download.org/R/stable"), dep = TRUE)
+install.packages("INLA",
+  repos = c(CRAN = "https://cloud.r-project.org",
+            INLA = "https://inla.r-inla-download.org/R/stable"),
+  dep = TRUE)
 ```
 
-## Reproducing the Analysis
+The hierarchical Bayesian forecast (`06c_hierarchical_forecast.R`) and joint BYM (`05b_joint_bym.R`) use `inla.posterior.sample()` with `control.compute = list(config = TRUE)` to draw posterior samples; these passages require R-INLA built with sampling support.
+
+## Reproducing the analysis
 
 ```bash
 # Clone the repository
 git clone https://github.com/hayden-farquhar/NNDSS-Gonorrhoea-AMR.git
 cd NNDSS-Gonorrhoea-AMR
 
-# Run scripts in order (in R)
+# Run scripts in approximate order (in R)
 Rscript scripts/01_data_acquisition.R
 Rscript scripts/02_agsp_digitisation.R
 Rscript scripts/03_panel_construction.R
+
+# Descriptive
 Rscript scripts/04_descriptive_epidemiology.R
+Rscript scripts/04b_surveillance_density.R
+
+# BYM2 spatial models
 Rscript scripts/05_bym_spatiotemporal.R
-Rscript scripts/06_resistance_forecasting.R
-Rscript scripts/07_prescribing_pressure.R    # Requires PBS data; see note above
-Rscript scripts/09_sensitivity_validation.R
+Rscript scripts/05b_joint_bym.R
+Rscript scripts/05c_mic_threshold_sensitivity.R
+Rscript scripts/05d_changepoint.R
+Rscript scripts/05e_cross_sti_control.R
+
+# Forecasting
+Rscript scripts/06_resistance_forecasting.R       # legacy bootstrap
+Rscript scripts/06b_threshold_exceedance.R
+Rscript scripts/06c_hierarchical_forecast.R       # primary
+Rscript scripts/06c_sensitivity_specs.R
+Rscript scripts/06d_forecast_backtest.R
+Rscript scripts/06e_population_scaled.R
+
+# Prescribing pressure
+Rscript scripts/07_prescribing_pressure.R
+Rscript scripts/07b_counterfactual_prescribing.R
+
+# Decision analysis and figures
+Rscript scripts/09_decision_analytic.R
+Rscript scripts/08b_combined_forest_fig4.R
+
+# International benchmark
+Rscript scripts/01b_international_comparison.R
+
+# Auxiliary validation
 Rscript scripts/10_additional_validation.R
 Rscript scripts/11_improved_cv_and_projections.R
 Rscript scripts/12_geographic_covariates.R
+Rscript scripts/13_sensitivity_validation.R
 ```
 
-Scripts 05, 09-12 require R-INLA and may take several minutes each depending on hardware. The panel dataset (`data/processed/panel_jurisdiction_year.csv`) and all output tables are provided so that individual scripts can be run independently if upstream data assembly is not needed.
+Scripts that fit BYM2 or hierarchical models require R-INLA and may take several minutes each depending on hardware. The panel dataset (`data/processed/panel_jurisdiction_year.csv`) and all output tables are provided so that individual scripts can be run independently when upstream data assembly is not needed.
 
-## Key Output Tables
+## Key output tables
 
 | File | Description |
 |------|-------------|
 | `model_comparison.csv` | WAIC/DIC for 6 nested BYM2 models |
-| `posterior_estimates.csv` | Spatial and temporal relative risks from reference model |
-| `exceedance_probabilities.csv` | P(RR > 1.0), P(RR > 1.5), P(RR > 2.0) by jurisdiction |
+| `posterior_estimates.csv` | Spatial and temporal relative risks from BYM2 reference model |
+| `exceedance_probabilities.csv` | P(RR > 1.0/1.5/2.0) for spatial relative risks |
 | `variance_decomposition.csv` | Spatial/temporal/interaction variance partition |
-| `sensitivity_prior.csv` | Jurisdiction RRs across 5 prior scenarios |
-| `geographic_covariate_models.csv` | WAIC and coefficients for 9 covariate models |
-| `prescribing_pressure_models.csv` | PBS J01 prescribing-resistance association models |
-| `forecast_results.csv` | 5-year logistic growth forecasts by jurisdiction |
+| `transport_adjacency_comparison.csv` | Geographic vs transport-weighted adjacency comparison |
+| `geographic_covariate_models.csv` | WAIC and coefficients for geographic covariate models |
+| `prescribing_pressure_models.csv` | PBS J01 prescribing-resistance association at lags 0/1/2 |
+| `forecast_results.csv` | Legacy logistic-growth bootstrap forecast (5-year jurisdiction projections) |
+| `threshold_exceedance_5pct.csv` | Bootstrap P(forecast > 3%/5%/10%) by jurisdiction-year |
+| **`hierarchical_forecast_2025_2029.csv`** | **Primary hierarchical forecast** (median, 50/80/95% CrI by jurisdiction-year) |
+| **`hierarchical_threshold_exceedance.csv`** | Posterior P(forecast > threshold) under hierarchical model |
+| `hierarchical_sensitivity_specs.csv` | Linear vs RW1 vs subset model spec comparison |
+| `forecast_backtest_metrics.csv` | LOYO + extrapolation backtest CRPS/MAE/bias/coverage |
+| `forecast_backtest_loyo_predictions.csv` | LOYO held-out predictions (jurisdiction × year × posterior) |
+| `population_scaled_forecasts.csv` | Headcount-scaled DS notifications by jurisdiction-year |
+| `population_scaled_summary.csv` | Cumulative 2025–2029 DS notifications by jurisdiction |
+| `decision_analytic_thresholds.csv` | Per-draw NNS, expected events, threshold-exceedance probabilities |
+| `decision_analytic_summary.csv` | Cost-effectiveness threshold P\*(DS) and sensitivity |
+| `joint_bym_jurisdiction_effects.csv` | Spatial random effects for ceftriaxone DS and azithromycin R |
+| `joint_bym_correlation_posterior.csv` | Posterior cross-drug spatial correlation samples |
+| `counterfactual_prescribing_forecasts.csv` | Forecasts under counterfactual prescribing scenarios A/B/C |
+| `mic_redefinition_sensitivity.csv` | Forecasts under primary, pre-redefinition, and no-post-2022 specs |
+| `changepoint_jurisdiction_break.csv` | Per-jurisdiction best break-point year |
+| `changepoint_rw1_jumps.csv` | National RW1 first-difference posteriors |
+| `surveillance_density.csv` | AGSP/NNDSS coverage by jurisdiction-year |
+| `cross_sti_adjusted_models.csv` | BYM2 spatial RRs adjusted for surveillance intensity |
+| `international_comparison.csv` | Cross-sectional international snapshot |
+| `probabilistic_ranking.csv` | Per-jurisdiction posterior probability of being highest-DS in each forecast year |
+| `probabilistic_ranking_joint.csv` | Joint probabilities (e.g., P[VIC and NSW top 2]) |
 
 ## License
 
@@ -125,13 +231,14 @@ This work is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Citation
 
-If you use these materials, please cite:
+If you use these materials, please cite the preprint:
 
 ```
-Farquhar H. Bayesian spatio-temporal modelling of ceftriaxone-resistant
-gonorrhoea across Australian jurisdictions, 2010-2024. Preprint (SSRN).
-https://doi.org/10.2139/ssrn.6397618
-Manuscript under consideration at a peer-reviewed journal.
+Farquhar H. Bayesian forecasts of ceftriaxone decreased susceptibility in
+Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years
+of surveillance. Preprint.
+Zenodo: https://doi.org/10.5281/zenodo.19553047
+SSRN: https://doi.org/10.2139/ssrn.6397618
 ```
 
 ## Contact
