@@ -2,7 +2,7 @@
 
 Replication materials for:
 
-> Farquhar H. Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years of surveillance. *Preprint*. Zenodo: https://doi.org/10.5281/zenodo.19553047. SSRN: https://doi.org/10.2139/ssrn.6397618.
+> Farquhar H. Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years of surveillance. *Preprint*. Zenodo: https://doi.org/10.5281/zenodo.19903353. SSRN: https://doi.org/10.2139/ssrn.6397618.
 
 ## Overview
 
@@ -237,7 +237,7 @@ If you use these materials, please cite the preprint:
 Farquhar H. Bayesian forecasts of ceftriaxone decreased susceptibility in
 Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years
 of surveillance. Preprint.
-Zenodo: https://doi.org/10.5281/zenodo.19553047
+Zenodo: https://doi.org/10.5281/zenodo.19903353
 SSRN: https://doi.org/10.2139/ssrn.6397618
 ```
 
