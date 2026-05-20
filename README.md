@@ -1,8 +1,8 @@
-# Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years of surveillance
+# Probabilistic Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: a joint multivariate BYM application with decision-analytic threshold anchoring
 
 Replication materials for:
 
-> Farquhar H. Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: 5-year jurisdiction-level projections from 15 years of surveillance. *Preprint*. Zenodo: https://doi.org/10.5281/zenodo.19903353. SSRN: https://doi.org/10.2139/ssrn.6397618.
+> Farquhar H. Probabilistic Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: a joint multivariate BYM application with decision-analytic threshold anchoring. *Manuscript under review at Spatial and Spatio-Temporal Epidemiology, 2026*. Preprint: SSRN https://doi.org/10.2139/ssrn.6397618. Code and data: Zenodo (all-versions DOI) https://doi.org/10.5281/zenodo.19903353.
 
 ## Overview
 
@@ -99,6 +99,22 @@ Scripts are numbered approximately in execution order. All assume the working di
 | `11_improved_cv_and_projections.R` | BYM2 leave-one-year-out CV, model-based 2025–2026 projections |
 | `12_geographic_covariates.R` | Geographic covariate assembly and BYM2 covariate models, transport-weighted adjacency |
 | `13_sensitivity_validation.R` | Prior sensitivity, exceedance probabilities for spatial RRs, variance decomposition, CPO/PIT, interaction types |
+
+### Methodological extensions (added for SSTE submission, May 2026)
+
+The following analyses were added during the SSTE pivot to deepen the methodological synthesis:
+
+| Script | Description |
+|--------|-------------|
+| `05f_joint_bym_shared.R` | **Genuine joint multivariate BYM2** with shared spatial component across ceftriaxone DS and azithromycin R outcomes via R-INLA `group=drug, control.group=exchangeable`. Replaces parallel-univariate-with-post-hoc-correlation (`05b_joint_bym.R`, retained as sensitivity) as the headline cross-drug analysis. Outputs variance decomposition: 87% shared / 6.3% drug-specific each. |
+| `05g_bayesian_changepoint.R` | Genuinely Bayesian changepoint analysis with discrete uniform prior on τ ∈ {2013, …, 2022}. Gibbs sampler with conjugate-normal slope updates and discrete-categorical τ update. Replaces the profile-likelihood AIC scan in `05d_changepoint.R` (retained as sensitivity). |
+| `06f_pc_prior_grid.R` | PC-prior sensitivity grid (9 cells per prior × 2 priors + 3 fixed-effect prior precisions) on the hierarchical forecast. Confirms forecast 2029 P(DS > 5%) robust across plausible PC prior choices (range 0.024–0.075). |
+| `06g_rw2_spline_alternatives.R` | RW2 and P-spline alternatives to the RW1 primary forecast. Key finding: RW2 (slope-extrapolating) gives VIC 2029 P(>5%) = 0.644 vs 0.046 under RW1 — load-bearing methodological-choice sensitivity reported transparently. |
+| `06h_ppc.R` | Posterior predictive checks (Bayesian p-values for proportion-within-PPI, standardised deviance, MAR, max-AR, Tukey discrepancies). Mild misfit detected on dispersion-related statistics; corroborates LOYO under-dispersion finding. |
+| `06i_year_specific_post2022.R` | Robustness check: year-specific post-2022 fixed effects (2022, 2023, 2024 each separately) compared to pooled post-2022 indicator. Supports the level-shift assumption. |
+| `06j_popscaled_uncertainty.R` | Population-scaled forecast with full denominator uncertainty propagation via jurisdiction-specific Negative-Binomial on notifications, combined with posterior DS proportion draws. Replaces deterministic mean-denominator calculation. |
+| `09b_psa_threshold.R` | Probabilistic sensitivity analysis on the decision-analytic threshold P\*(DS) with cost inputs drawn from gamma/beta priors. Produces posterior distribution of P\*; reports P(P\* < 5%) under the cost priors. |
+| `check_citation_order.py` | Pre-submission gate verifying Vancouver-style sequential citation numbering (in-text order matches references list 1..N; no orphans, no missing entries). Closes a gap in standard reference-verification workflows. |
 
 ## Data sources
 
