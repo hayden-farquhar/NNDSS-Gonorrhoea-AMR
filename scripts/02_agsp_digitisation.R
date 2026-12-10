@@ -1,5 +1,8 @@
 ###############################################################################
 # 02_agsp_digitisation.R
+# CORRECTION NOTICE (10 December 2026): many jurisdiction values below for
+# 2016-2024 do not match the published AGSP report tables; some were estimated
+# rather than transcribed. See CORRECTION_NOTICE.md and verification/.
 # Digitise AGSP annual report tables for antimicrobial resistance by jurisdiction
 #
 # Source: Australian Gonococcal Surveillance Programme Annual Reports

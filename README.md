@@ -1,8 +1,10 @@
 # Probabilistic Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: a joint multivariate BYM application with decision-analytic threshold anchoring
 
+> **Correction notice (10 December 2026).** Many of the state and territory values in `data/raw/agsp/agsp_resistance_by_jurisdiction.csv` for 2016 to 2024 do not match the published AGSP annual report tables; some were estimated rather than transcribed. The results below and in the SSRN preprint should not be relied upon. See [CORRECTION_NOTICE.md](CORRECTION_NOTICE.md) and `verification/` for details.
+
 Replication materials for:
 
-> Farquhar H. Probabilistic Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: a joint multivariate BYM application with decision-analytic threshold anchoring. *Manuscript under review at Spatial and Spatio-Temporal Epidemiology, 2026*. Preprint: SSRN https://doi.org/10.2139/ssrn.6397618. Code and data: Zenodo (all-versions DOI) https://doi.org/10.5281/zenodo.19903353.
+> Farquhar H. Probabilistic Bayesian forecasts of ceftriaxone decreased susceptibility in Australian gonorrhoea: a joint multivariate BYM application with decision-analytic threshold anchoring. Not published in a journal. Preprint: SSRN https://doi.org/10.2139/ssrn.6397618. Code and data: Zenodo (all-versions DOI) https://doi.org/10.5281/zenodo.19903353.
 
 ## Overview
 

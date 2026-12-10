@@ -1,9 +1,13 @@
 {
+  "title": "NNDSS-Gonorrhoea-AMR: v1.1.1 (correction notice: jurisdiction-level AGSP data do not match published reports)",
+  "upload_type": "software",
   "creators": [
-    {
-      "name": "Farquhar, Hayden",
-      "orcid": "0009-0002-6226-440X",
-      "affiliation": "Independent Researcher"
-    }
-  ]
+    {"name": "Farquhar, Hayden", "orcid": "0009-0002-6226-440X", "affiliation": "Independent Researcher"}
+  ],
+  "description": "<p><strong>Correction notice (10 December 2026).</strong> Many of the state and territory values in this deposit's AGSP data file for 2016 to 2024 do not match the published Australian Gonococcal Surveillance Programme annual report tables; some were estimated rather than transcribed, and this was not disclosed. All results computed from these data, including those in the associated SSRN preprint (doi:10.2139/ssrn.6397618), should not be relied upon.</p><p>This version adds CORRECTION_NOTICE.md, a README banner, and a verification script and table (verification/) comparing the deposited data against the AGSP 2023 and 2024 annual reports. The original data and code are retained unchanged so the analysed record remains inspectable. The analysis has not been re-run on corrected data. AGSP jurisdiction-level data should be taken directly from the AGSP annual reports in Communicable Diseases Intelligence.</p>",
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.2139/ssrn.6397618", "relation": "isSupplementTo", "scheme": "doi"}
+  ],
+  "keywords": ["Neisseria gonorrhoeae", "antimicrobial resistance", "Australia", "correction"]
 }
