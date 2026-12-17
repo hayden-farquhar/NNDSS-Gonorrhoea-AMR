@@ -4,7 +4,7 @@
 #
 # Seven analyses adding geographic/contextual depth to the BYM2 model:
 #   1. SEIFA & remoteness as covariates
-#   2. Syphilis co-circulation (from Project 12)
+#   2. Syphilis co-circulation (Kirby Institute state-level rates)
 #   3. Transport connectivity spatial weights (air passenger volumes)
 #   4. International importation proxy (overseas arrivals by state)
 #   5. STI testing intensity (AGSP isolates as proxy for lab coverage)
@@ -74,7 +74,8 @@ remoteness <- tibble(
 )
 
 # ---- 1c. Syphilis notification rates by state ----
-# Source: Kirby Institute surveillance data (copied from Project 12)
+# Source: Kirby Institute surveillance data, state-level infectious syphilis
+#         notification rates per 100,000, 2013-2022
 # File: data/raw/syphilis/syphilis_rates_by_state.csv
 cat("  1c. Syphilis rates (Kirby Institute, 2013-2022)...\n")
 syphilis <- read_csv("data/raw/syphilis/syphilis_rates_by_state.csv",
